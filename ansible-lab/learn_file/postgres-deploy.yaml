@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: postgres-deploy
+  name: postgres-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres-deploy
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: postgres-deploy
+    spec:
+      containers:
+      - image: postgres:17
+        name: postgres
+        resources: {}
+status: {}

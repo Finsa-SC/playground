@@ -1,0 +1,34 @@
+- name: Update Package
+  hosts: finsky
+  gather_facts: false
+
+  tasks:
+    - name: Test Connection
+      ansible.builtin.ping:
+
+    - name: Update and Upgrade Package
+      become: true
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: safe
+
+    - name: Install btop Program
+      become: true
+      ansible.builtin.apt:
+        name: btop
+        state: latest
+        install_recommends: false
+
+    - name: Install list of program
+      become: true
+      ansible.builtin.apt:
+        pkg:
+          - ncdu
+          - tree
+          - fastfetch
+
+    # - name: Remove fastfetch package
+    #   become: true
+    #   ansible.builtin.apt:
+    #     name: fastfetch
+    #     state: absent    

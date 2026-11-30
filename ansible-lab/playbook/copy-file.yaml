@@ -1,0 +1,16 @@
+- name: Learn Playbook
+  hosts: finsky
+  gather_facts: false
+  vars:
+    target_path: ../learn_file/postgres-deploy.yaml
+    target_dir: /home/rikka/my-dir
+
+  tasks:
+    - name: Verify ansible connection
+      ansible.builtin.ping:
+
+    - name: Copy file to server
+      ansible.builtin.copy:
+        src: "{{ target_path }}"
+        dest: "{{ target_dir }}"
+        mode: '0644'

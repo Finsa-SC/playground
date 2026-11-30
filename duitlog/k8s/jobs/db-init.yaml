@@ -6,7 +6,7 @@ metadata:
 spec:
   template:
     spec:
-      restartPolicy: Never
+      restartPolicy: OnFailure
       containers:
         - name: db-init-job
           image: postgres:17
@@ -45,3 +45,4 @@ spec:
         - name: db-init-data
           configMap:
             name: db-init-cm
+  backoffLimit: 5

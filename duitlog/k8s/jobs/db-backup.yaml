@@ -21,7 +21,7 @@ spec:
                     sleep 2
                   done
                   
-                  pg_dump -h postgres-service -p 5432 -U "$POSTGRES_USER" -d "$POSTGRES_DB" | gzip > /backup/
+                  pg_dump -h postgres-service -p 5432 -U "$POSTGRES_USER" -d "$POSTGRES_DB" | gzip > "/backup/db-$(date +%F-%H%M%S).sql.gz"
 
                   echo "Database has been backuped at $(date)."
 
@@ -57,5 +57,5 @@ spec:
             - name: backup-data
               persistentVolumeClaim:
                 claimName: postgres-backup-pvc
-  schedule: '0 * * * *'
+  schedule: '*/2 * * * *'
   startingDeadlineSeconds: 72000

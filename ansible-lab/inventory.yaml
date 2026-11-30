@@ -1,0 +1,14 @@
+finsky:
+  hosts:
+    ubuntu1:
+      ansible_host: 192.168.56.103
+      ansible_user: rikka
+      ansible_python_interpreter: /usr/bin/python3
+      ansible_ssh_private_key_file: ~/.ssh/id_ed25519_finsky
+      
+    ubuntu2:
+      ansible_host: 192.168.56.104
+      ansible_user: rikka
+      ansible_python_interpreter: /usr/bin/python3
+      ansible_ssh_private_key_file: ~/.ssh/id_ed25519_finsky
+    

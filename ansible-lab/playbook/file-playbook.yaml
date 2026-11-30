@@ -1,0 +1,49 @@
+- name: Bootstrap check on FinSky
+  hosts: finsky
+  gather_facts: false
+  vars:
+    file_path: /home/rikka/my-file
+    dir_path: /home/rikka/my-dir
+    root_dir_path: /my-dir
+
+
+  tasks:
+    - name: Verify ansible connection
+      ansible.builtin.ping:
+
+    - name: Test Create File
+      ansible.builtin.file:
+        path: "{{ file_path }}"
+        owner: rikka
+        group: rikka
+        mode: '0644'
+        state: touch
+
+    - name: Cek file
+      ansible.builtin.stat:
+        path: "{{ file_path }}"
+      register: my_file
+    
+    - name: Pastikan file ada
+      ansible.builtin.assert:
+        that:
+          - my_file.stat.exists
+        fail_msg: "File {{ file_path }} tidak ditemukan"
+        success_msg: "File ditemukan"
+    
+    - name: Generate Directory
+      ansible.builtin.file:
+        path: "{{ dir_path }}"
+        owner: rikka
+        group: shared
+        mode: '0755'
+        state: directory
+
+    - name: Generate in root directory
+      become: true
+      ansible.builtin.file:
+        path: "{{ root_dir_path }}"
+        owner: rikka
+        group: shared
+        mode: '0755'
+        state: directory

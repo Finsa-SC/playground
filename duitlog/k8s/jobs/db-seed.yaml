@@ -45,4 +45,5 @@ spec:
           configMap:
             name: db-seed-cm
 
-      restartPolicy: Never
+      restartPolicy: OnFailure
+  backoffLimit: 5
