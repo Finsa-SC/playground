@@ -1,0 +1,22 @@
+- name: Set Sudoers
+  hosts: finsky
+  gather_facts: false
+  vars:
+    local_path: ../roles/sudoers/
+    server_path: /etc/sudoers.d
+
+  tasks:
+    - name: Test Connection
+      ansible.builtin.ping:
+
+    - name: Copy and validate sudoers files
+      become: true
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "{{ server_path }}/{{ item | basename }}"
+        owner: root
+        group: root
+        mode: '0440'
+        validate: "visudo -cf %s"
+      loop: "{{ query('ansible.builtin.fileglob', local_path ~ '*') }}"
+        

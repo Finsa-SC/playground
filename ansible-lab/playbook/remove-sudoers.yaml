@@ -1,0 +1,13 @@
+- name: Remove File
+  hosts: finsky
+  gather_facts: false
+
+  tasks:
+    - name: Test Server Connection
+      ansible.builtin.ping:
+
+    - name: Remove File
+      become: true
+      ansible.builtin.file:
+        path: /etc/sudoers.d/003-rikka
+        state: absent

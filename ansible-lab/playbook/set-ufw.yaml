@@ -1,0 +1,6 @@
+- name: UFW Set
+  hosts: finsky
+  become: true
+  gather_facts: false
+  roles:
+    - ufw

@@ -1,0 +1,15 @@
+ufw_rules:
+  - port: "22"
+    proto: tcp
+    rule: allow
+    comment: SSH
+
+  - port: "80"
+    proto: tcp
+    rule: allow
+    comment: HTTP
+
+  - port: "443"
+    proto: tcp
+    rule: allow
+    comment: HTTPS

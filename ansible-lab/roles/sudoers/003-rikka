@@ -1,0 +1,7 @@
+Defaults:rikka timestamp_timeout=20
+
+Cmnd_Alias PKG_CMDS = /usr/bin/apt
+Cmnd_Alias SYS_CMDS = /usr/bin/systemctl
+Cmnd_Alias UFW_CMDS = /usr/sbin/ufw
+
+rikka ALL=(ALL) NOPASSWD: PKG_CMDS, SYS_CMDS, UFW_CMDS
