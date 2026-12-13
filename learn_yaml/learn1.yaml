@@ -1,0 +1,16 @@
+x-config: &default-service
+  timeout: 15
+  retries: 3
+
+services:
+  api: 
+    <<: *default-service
+    port: 8080
+    tags: ["backend", "production"]
+  
+  web:
+    <<: *default-service
+    retries: 5
+    description: >
+      Ini adalah service web
+      yang sebisa mungkin harus aktif
