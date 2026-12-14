@@ -1,0 +1,14 @@
+all:
+  children:
+    finsky:
+      vars:
+        ansible_user: rikka
+        ansible_connection: ssh
+        ansible_port: 22
+        ansible_python_interpreter: /usr/bin/python3
+        ansible_ssh_private_key_file: ~/.ssh/id_ed25519_finsky
+      children:
+        dummy-server:
+          hosts:
+            ubuntu-finsky:
+              ansible_host: 192.168.56.104
