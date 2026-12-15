@@ -32,7 +32,12 @@
         mode: "0700"
 
     - name: Execute Problem Script
+      become: true
       ansible.builtin.command: "{{ destination_dir }}/{{ script_file | basename }}"
+      register: execute_result
+
+    - name: Print Execute Status
+      ansible.builtin.debug: msg="{{ execute_result.stdout }}"
 
     - name: Delete Script Directory
       ansible.builtin.file:
